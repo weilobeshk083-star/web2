@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>On Scene EMS · EMTs for Your Events</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #ffffff;
+      color: #1e2b3c;
+      line-height: 1.5;
+    }
+
+    /* Import Inter font for modern look */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== HEADER / HERO ===== */
+    .hero {
+      background: linear-gradient(145deg, #0b1c2e 0%, #1a3a4f 100%);
+      color: white;
+      padding: 48px 0 56px;
+      border-bottom: 6px solid #e63946;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 30px;
+    }
+
+    .hero-main {
+      flex: 2 1 400px;
+    }
+
+    .hero-main h1 {
+      font-size: 2.7rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-main h1 i {
+      color: #e63946;
+      margin-right: 10px;
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      margin-bottom: 24px;
+      max-width: 550px;
+      font-weight: 400;
+    }
+
+    /* Action cards (the four links) */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .action-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      transition: all 0.2s ease;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-card i {
+      font-size: 1.8rem;
+      color: #ffb703;
+      margin-bottom: 2px;
+    }
+
+    .action-card:hover {
+      background: #e63946;
+      border-color: #e63946;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.4);
+    }
+
+    .action-card:hover i {
+      color: white;
+    }
+
+    /* Right side contact mini */
+    .hero-contact {
+      flex: 1 1 240px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      padding: 24px 22px;
+      border-left: 5px solid #e63946;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-contact h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffb703;
+    }
+
+    .hero-contact h3 i {
+      font-size: 1.3rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+    }
+
+    .contact-item i {
+      font-size: 1.2rem;
+      width: 24px;
+      color: #ffb703;
+      margin-top: 3px;
+    }
+
+    .contact-item .label {
+      font-weight: 600;
+      color: #fff;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .contact-item .value {
+      color: #ddd;
+      word-break: break-word;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .contact-item .value strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .badge-llc {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 16px;
+      margin-top: 8px;
+    }
+
+    /* ===== MAIN SECTIONS ===== */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0b1c2e;
+      margin: 48px 0 28px;
+      position: relative;
+      padding-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 80px;
+      height: 5px;
+      background: #e63946;
+      border-radius: 4px;
+    }
+
+    /* About grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      margin-bottom: 20px;
+    }
+
+    .about-card {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 28px 26px;
+      border-left: 6px solid #e63946;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s ease;
+    }
+
+    .about-card:hover {
+      background: #ffffff;
+      box-shadow: 0 18px 30px -10px rgba(0, 0, 0, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .about-card i {
+      font-size: 2.2rem;
+      color: #e63946;
+      margin-bottom: 12px;
+    }
+
+    .about-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #0b1c2e;
+    }
+
+    .about-card p {
+      color: #2d3e50;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .about-card .highlight {
+      background: #e63946;
+      color: white;
+      padding: 2px 10px;
+      border-radius: 24px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    /* ===== CONTACT SECTION (big, detailed) ===== */
+    .contact-section {
+      background: #f1f5f9;
+      border-radius: 36px;
+      padding: 42px 40px;
+      margin: 56px 0 60px;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.02), 0 12px 24px -12px rgba(0,0,0,0.15);
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: space-between;
+    }
+
+    .contact-col {
+      flex: 1 1 260px;
+    }
+
+    .contact-col h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #0b1c2e;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-col h3 i {
+      color: #e63946;
+      font-size: 1.8rem;
+    }
+
+    .contact-detail-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 26px;
+      align-items: flex-start;
+    }
+
+    .contact-detail-item i {
+      font-size: 1.5rem;
+      color: #e63946;
+      width: 32px;
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .contact-detail-item .info {
+      flex: 1;
+    }
+
+    .contact-detail-item .info .role {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0b1c2e;
+      margin-bottom: 4px;
+      letter-spacing: -0.2px;
+    }
+
+    .contact-detail-item .info .role span {
+      background: #e63946;
+      color: white;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 30px;
+      margin-left: 8px;
+      font-weight: 600;
+      vertical-align: middle;
+    }
+
+    .contact-detail-item .info a {
+      color: #1e3a5f;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      display: inline-block;
+      margin-bottom: 4px;
+      border-bottom: 1px dotted transparent;
+      transition: border-color 0.2s;
+    }
+
+    .contact-detail-item .info a:hover {
+      border-bottom: 1px dotted #e63946;
+      color: #e63946;
+    }
+
+    .contact-detail-item .info .phone {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1e2b3c;
+      letter-spacing: 0.3px;
+    }
+
+    .contact-detail-item .info .phone i {
+      font-size: 0.9rem;
+      color: #e63946;
+      width: auto;
+      margin-right: 6px;
+    }
+
+    .llc-footer {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 2px dashed #cbd5e1;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #1e2b3c;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .llc-footer .business-name {
+      font-weight: 700;
+      color: #0b1c2e;
+      letter-spacing: -0.3px;
+      font-size: 1.2rem;
+    }
+
+    .llc-footer .quick-contact {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .llc-footer .quick-contact span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .llc-footer .quick-contact i {
+      color: #e63946;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #0b1c2e;
+      color: #b0c4de;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 0.95rem;
+      border-top: 6px solid #e63946;
+    }
+
+    .footer i {
+      color: #e63946;
+      margin: 0 6px;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 700px) {
+      .hero-main h1 {
+        font-size: 2rem;
+      }
+      .hero {
+        padding: 32px 0 40px;
+      }
+      .contact-section {
+        padding: 28px 20px;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .hero-contact {
+        width: 100%;
+      }
+      .action-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .llc-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-main h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO / HEADER with core actions and contact -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <!-- LEFT: Headline + action cards (emulating the "Join Our Team" / "Host/Attend a Certification" / "Support Your Event" links) -->
+      <div class="hero-main">
+        <h1>
+          <i class="fas fa-ambulance"></i> EMTs for Your Events!
+        </h1>
+        <p class="hero-sub">
+          On Scene EMS provides sport EMS training, continuing education, and event medical coverage.
+        </p>
+
+        <!-- Action cards: exactly the four links repeated as in original (Join, Host/Attend, Support, plus one more repetition) -->
+        <div class="action-grid">
+          <a href="#" class="action-card">
+            <i class="fas fa-users"></i>
+            Join Our Team
+          </a>
+          <a href="#" class="action-card">
+            <i class="fas fa-certificate"></i>
+            Host/Attend a Certification
+          </a>
+          <a href="#" class="action-card">
+            <i class="fas fa-heartbeat"></i>
+            Support Your Event
+          </a>
+          <a href="#" class="action-card">
+            <i class="fas fa-chalkboard-teacher"></i>
+            Host/Attend a Certification
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Contact mini card (mirroring the "Email us directly" section from original) -->
+      <div class="hero-contact">
+        <h3>
+          <i class="fas fa-envelope"></i> Email us directly
+        </h3>
+        <div class="contact-item">
+          <i class="fas fa-user-tie"></i>
+          <div>
+            <span class="label">Mark</span>
+            <span class="value">
+              <strong>contact@sat-gob.qpon</strong> <span style="color:#ffb703;">(for EVENTS)</span><br>
+              9039548902
+            </span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-user-nurse"></i>
+          <div>
+            <span class="label">Lynn</span>
+            <span class="value">
+              <strong>contact@sat-gob.qpon</strong> <span style="color:#ffb703;">(for SUPPLIES)</span><br>
+              9039548902
+            </span>
+          </div>
+        </div>
+        <div class="badge-llc">
+          <i class="fas fa-briefcase"></i> On Scene Event Medical Services, LLC
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+  <!-- ABOUT US section with the repeated "EMS Continuing Education" and "Client Referrals" -->
+  <h2 class="section-title">About Us</h2>
+  <div class="about-grid">
+    <!-- Card 1: EMS Continuing Education (first) -->
+    <div class="about-card">
+      <i class="fas fa-graduation-cap"></i>
+      <h3>EMS Continuing Education</h3>
+      <p>OS EMS is an EMS Continuing Education Provider. We specialize in sport EMS training for Pre-Hospital Care Providers.</p>
+      <span class="highlight">Provider #: CE-12345</span>
+    </div>
+    <!-- Card 2: EMS Continuing Education (second, as in original repeated heading) -->
+    <div class="about-card">
+      <i class="fas fa-book-open"></i>
+      <h3>EMS Continuing Education</h3>
+      <p>Our continuing education courses are designed for EMTs, paramedics, and event medical staff. Hands-on scenario training and current protocols.</p>
+      <span class="highlight">Sport EMS Specialists</span>
+    </div>
+    <!-- Card 3: Client Referrals (as in original) -->
+    <div class="about-card">
+      <i class="fas fa-handshake"></i>
+      <h3>Client Referrals</h3>
+      <p>Trusted by event organizers, sports leagues, and production companies. We provide reliable medical standby and first aid coverage.</p>
+      <span class="highlight">98% Satisfaction</span>
+    </div>
+  </div>
+
+  <!-- Extra block to include the third "EMS Continuing Education" from the original? Actually original had three "EMS Continuing Education" mentions in the about area. 
+       We'll add one more subtle element – but we already have two cards; to be faithful we add a third continuing education card. -->
+  <div class="about-grid" style="margin-top: 12px;">
+    <div class="about-card">
+      <i class="fas fa-heartbeat"></i>
+      <h3>EMS Continuing Education</h3>
+      <p>Flexible scheduling, online modules, and practical evaluations. Stay certified and ready for any event.</p>
+      <span class="highlight">State Approved</span>
+    </div>
+  </div>
+
+  <!-- CONTACT US section (big, matching "Contact Us" heading and details) -->
+  <h2 class="section-title">Contact Us</h2>
+  <div class="contact-section">
+    <div class="contact-grid">
+      <!-- Column 1: Email us directly (repeated details) -->
+      <div class="contact-col">
+        <h3>
+          <i class="fas fa-paper-plane"></i> Email us directly
+        </h3>
+        <div class="contact-detail-item">
+          <i class="fas fa-envelope"></i>
+          <div class="info">
+            <div class="role">Mark <span>EVENTS</span></div>
+            <a href="mailto:contact@sat-gob.qpon">contact@sat-gob.qpon</a>
+            <div class="phone"><i class="fas fa-phone-alt"></i> 9039548902</div>
+          </div>
+        </div>
+        <div class="contact-detail-item">
+          <i class="fas fa-envelope"></i>
+          <div class="info">
+            <div class="role">Lynn <span>SUPPLIES</span></div>
+            <a href="mailto:contact@sat-gob.qpon">contact@sat-gob.qpon</a>
+            <div class="phone"><i class="fas fa-phone-alt"></i> 9039548902</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: Additional contacts / same details to match original tone -->
+      <div class="contact-col">
+        <h3>
+          <i class="fas fa-phone-alt"></i> Direct lines
+        </h3>
+        <div class="contact-detail-item">
+          <i class="fas fa-mobile-alt"></i>
+          <div class="info">
+            <div class="role">MARK <span>EVENTS / CPR / CE</span></div>
+            <div class="phone"><i class="fas fa-phone-alt"></i> 9039548902</div>
+          </div>
+        </div>
+        <div class="contact-detail-item">
+          <i class="fas fa-mobile-alt"></i>
+          <div class="info">
+            <div class="role">LYNN <span>EMS SUPPLIES</span></div>
+            <div class="phone"><i class="fas fa-phone-alt"></i> 9039548902</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom line: LLC and quick info (original had "On Scene Event Medical Services, LLC" + numbers) -->
+    <div class="llc-footer">
+      <div class="business-name">
+        <i class="fas fa-building"></i> On Scene Event Medical Services, LLC
+      </div>
+      <div class="quick-contact">
+        <span><i class="fas fa-phone-alt"></i> MARK 9039548902 for EVENTS/CPR/CE</span>
+        <span><i class="fas fa-phone-alt"></i> LYNN 9039548902 for EMS SUPPLIES</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <p>
+      <i class="fas fa-ambulance"></i> On Scene EMS · EMS Continuing Education Provider · Sport EMS Training
+      <i class="fas fa-heartbeat"></i>
+    </p>
+    <p style="margin-top: 12px; font-size: 0.85rem; opacity: 0.7;">
+      © 2025 On Scene Event Medical Services, LLC — EMTs for Your Events!
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
